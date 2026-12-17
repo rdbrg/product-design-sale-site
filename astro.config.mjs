@@ -12,4 +12,4 @@ if (address) {
   base = `${url.pathname.replace(/\/$/, '')}/`;
 }
 
-export default defineConfig({ site, base, output: 'static', trailingSlash: 'always' });
+export default defineConfig({ site, base, devToolbar: { enabled: false }, output: 'static', trailingSlash: 'always' });

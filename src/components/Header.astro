@@ -1,16 +1,23 @@
 ---
 import { contacts } from '../data/content';
 import Arrow from './Arrow.astro';
-const nav = [['tasks', 'Задачи'], ['services', 'Услуги'], ['experience', 'Опыт'], ['process', 'Как работаю'], ['contact', 'Контакты']];
+const nav = [['services', 'Услуги'], ['experience', 'Кейсы'], ['process', 'Подход'], ['faq', 'Вопросы']];
+const home = Astro.props.inner ? import.meta.env.BASE_URL : '';
 ---
 <a class="skip-link" href="#main">К содержимому</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="Вадим Родберг, в начало страницы"><span class="brand-mark" aria-hidden="true">вр<span>↗</span></span><span><strong>{contacts.name}</strong><small>{contacts.tagline}</small></span></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden><span class="menu-label">Меню</span><span class="menu-symbol" aria-hidden="true"><i></i><i></i></span></button>
+    <a class="brand" href={home || '#top'}>
+      <img src={import.meta.env.BASE_URL + 'images/vadim-portrait.webp'} alt="" width="42" height="42"/>
+      {contacts.name}
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" hidden>
+      <span class="sr-only">Меню</span><i></i><i></i>
+    </button>
     <nav id="navigation" aria-label="Основная навигация">
-      {nav.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-      <a class="button button-small header-cta" href={contacts.telegram} target="_blank" rel="noopener noreferrer" data-event="primary_cta" data-placement="header">Обсудить проект <Arrow diagonal /></a>
+      {nav.map(([id, label]) => <a href={home + '#' + id}>{label}</a>)}
+      <a class="menu-contact" href="#contact">Контакты</a>
     </nav>
+    <a class="button header-cta" href="#contact">Связаться <Arrow diagonal/></a>
   </div>
 </header>

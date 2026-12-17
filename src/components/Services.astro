@@ -1,24 +1,19 @@
 ---
-import { services, contacts, budgetNote, taxNote } from '../data/content';
+import { services } from '../data/content';
 import Arrow from './Arrow.astro';
 ---
-<section id="services" class="section services-section" aria-labelledby="services-title">
-  <div class="container">
-    <div class="section-heading"><p class="eyebrow">02 / Услуги</p><div><h2 id="services-title">Понятный объём.<br/><span class="muted">Прозрачный ориентир.</span></h2><p class="section-intro">От разбора одного сценария до запуска рабочего инструмента. Выберите точку, с которой начнём.</p></div></div>
-    <div class="service-list">
-      {services.map(service => <article class="service" id={service.id}>
-        <span class="service-number">{service.number}</span>
-        <div class="service-content">
-          <h3>{service.title}</h3><p class="service-description">{service.description}</p>
-          <div class="service-result"><span class="label">На выходе</span><p>{service.result}</p></div>
-          <p class="delivery"><span aria-hidden="true">↳</span> {service.delivery}</p>
-          <p class="service-boundary">{service.boundary}</p>
-          <details><summary>Что входит в работу <span class="plus" aria-hidden="true"></span></summary><div class="details-content"><ul>{service.scope.map(item => <li>{item}</li>)}</ul>{service.examples && <p><strong>Например:</strong> {service.examples.join('; ')}.</p>}</div></details>
-        </div>
-        <div class="service-offer"><div class="service-price">{service.prices.map(price => <p>{price}</p>)}</div><span class="service-duration">{service.duration}</span><a class="button button-outline" href={contacts.telegram} target="_blank" rel="noopener noreferrer" data-event="service_contact" data-service={service.id}>{service.cta}<Arrow diagonal /></a></div>
-      </article>)}
-    </div>
-    <p class="budget-note"><span aria-hidden="true">↳</span>{budgetNote}</p>
-    {taxNote && <p class="tax-note">{taxNote}</p>}
+<section id="services" class="section container" aria-labelledby="services-title">
+  <h2 id="services-title">Что мы делаем</h2>
+  <div class="services">
+    {services.map(service => (
+      <a class="service" id={service.id} href={import.meta.env.BASE_URL + 'services/' + service.slug + '/'}>
+        <svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          {service.id === 'assistant' && <path d="M14 4Q15 16 27 17Q15 18 14 30Q13 18 1 17Q13 16 14 4ZM25 1Q25 7 31 7Q25 7 25 13Q25 7 19 7Q25 7 25 1Z"/>}
+          {service.id === 'automation' && <><rect x="2" y="3" width="10" height="10" rx="2"/><rect x="20" y="19" width="10" height="10" rx="2"/><path d="M18 8h5a2 2 0 0 1 2 2v4m-11 10H9a2 2 0 0 1-2-2v-4"/></>}
+          {service.id === 'mvp' && <path d="m16 2 14 7-14 7L2 9zM2 16l14 7 14-7M2 23l14 7 14-7"/>}
+        </svg>
+        <h3>{service.title}</h3><p>{service.description}</p><span class="round"><Arrow diagonal/></span>
+      </a>
+    ))}
   </div>
 </section>

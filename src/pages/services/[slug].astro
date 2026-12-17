@@ -1,0 +1,41 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Arrow from '../../components/Arrow.astro';
+import { contacts, services, cases } from '../../data/content';
+export function getStaticPaths() {
+  return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const related = cases.find(c => c.id === service.project)!;
+const home = import.meta.env.BASE_URL;
+---
+<Layout service={service}>
+  <article class="container detail">
+    <a class="back" href={home + '#services'}><Arrow/> Все услуги</a>
+    <h1>{service.heading.replace('ИИ-', 'ИИ‑')}</h1>
+    <p class="intro">{service.lead}</p>
+    <a class="button" href={contacts.telegram} target="_blank" rel="noopener noreferrer" data-event="service_contact" data-service={service.id}>Обсудить проект <Arrow diagonal/></a>
+    <div class="split section">
+      <div><span class="label">Пример задачи</span><h2>{service.example}</h2></div>
+      <div>
+        <p class="intro">{service.scenario}</p>
+        <ol class="steps">
+          {service.stages.map(([name, text],i) => <li><span>0{i+1}</span><div><h3>{name}</h3><p>{text}</p></div></li>)}
+        </ol>
+        <h3>Как оценим результат</h3>
+        <p>{service.measure}</p>
+        <h3>С чего начать</h3>
+        <p>{service.start} Сроки и стоимость согласуем после разбора задачи.</p>
+      </div>
+    </div>
+    <div class="split section">
+      <img src={home + 'images/' + related.image} loading="lazy" alt={related.alt} width={related.width} height={related.height}/>
+      <div>
+        <span class="label">Из практики · {related.company}</span>
+        <h2>{related.title}</h2>
+        <p>{related.work} {related.result}</p>
+        <a class="back" href={home + 'cases/' + related.slug + '/'} data-event="case_open" data-case={related.id}>Читать кейс <Arrow diagonal/></a>
+      </div>
+    </div>
+  </article>
+</Layout>
